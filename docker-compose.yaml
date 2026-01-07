@@ -1,0 +1,6 @@
+name: devbox
+services:
+  devbox:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
