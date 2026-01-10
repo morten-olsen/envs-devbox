@@ -156,6 +156,13 @@ RUN \
   echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.zshrc && \
   echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.bashrc
 
+# Configure opencode
+RUN \
+  git clone --depth 1 https://code.olsen.cloud/envs/home-manager /tmp/home-manager && \
+  mkdir -p /home/$USERNAME/.config/opencode && \
+  cp -r /tmp/home-manager/home/opencode/. /home/$USERNAME/.config/opencode/ && \
+  rm -rf /tmp/home-manager
+
 # Install kubectl
 RUN \
   ARCH=$(uname -m) && \
