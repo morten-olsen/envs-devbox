@@ -68,19 +68,19 @@ ARG USER_GID=$USER_UID
 
 RUN \
   if ! getent group $USERNAME > /dev/null; then \
-    if getent group $USER_GID > /dev/null; then \
-      groupadd $USERNAME; \
-    else \
-      groupadd --gid $USER_GID $USERNAME; \
-    fi; \
+  if getent group $USER_GID > /dev/null; then \
+  groupadd $USERNAME; \
+  else \
+  groupadd --gid $USER_GID $USERNAME; \
+  fi; \
   fi && \
   if ! getent passwd $USERNAME > /dev/null; then \
-    ACTUAL_GID=$(getent group $USERNAME | cut -d: -f3); \
-    if getent passwd $USER_UID > /dev/null; then \
-      useradd --gid $ACTUAL_GID -m -s /bin/zsh $USERNAME; \
-    else \
-      useradd --uid $USER_UID --gid $ACTUAL_GID -m -s /bin/zsh $USERNAME; \
-    fi; \
+  ACTUAL_GID=$(getent group $USERNAME | cut -d: -f3); \
+  if getent passwd $USER_UID > /dev/null; then \
+  useradd --gid $ACTUAL_GID -m -s /bin/zsh $USERNAME; \
+  else \
+  useradd --uid $USER_UID --gid $ACTUAL_GID -m -s /bin/zsh $USERNAME; \
+  fi; \
   fi && \
   usermod -aG sudo $USERNAME && \
   echo "$USERNAME ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/$USERNAME && \
@@ -149,27 +149,27 @@ RUN \
   echo 'export PATH="$HOME/.cursor/bin:$PATH"' >> /home/$USERNAME/.zshrc && \
   echo 'export PATH="$HOME/.cursor/bin:$PATH"' >> /home/$USERNAME/.bashrc
 
-# Install opencode (ensure it's in PATH)
-RUN \
-  env SHELL=/bin/bash curl -fsSL https://opencode.ai/install | bash || true && \
-  # opencode installs to ~/.opencode/bin, add to PATH
-  echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.zshrc && \
-  echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.bashrc
-
-# Configure opencode
-RUN \
-  git clone --depth 1 https://code.olsen.cloud/envs/home-manager /tmp/home-manager && \
-  mkdir -p /home/$USERNAME/.config/opencode && \
-  cp -r /tmp/home-manager/home/opencode/. /home/$USERNAME/.config/opencode/ && \
-  rm -rf /tmp/home-manager
+# # Install opencode (ensure it's in PATH)
+# RUN \
+#   env SHELL=/bin/bash curl -fsSL https://opencode.ai/install | bash || true && \
+#   # opencode installs to ~/.opencode/bin, add to PATH
+#   echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.zshrc && \
+#   echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> /home/$USERNAME/.bashrc
+#
+# # Configure opencode
+# RUN \
+#   git clone --depth 1 https://code.olsen.cloud/envs/home-manager /tmp/home-manager && \
+#   mkdir -p /home/$USERNAME/.config/opencode && \
+#   cp -r /tmp/home-manager/home/opencode/. /home/$USERNAME/.config/opencode/ && \
+#   rm -rf /tmp/home-manager
 
 # Install kubectl
 RUN \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) KUBECTL_ARCH="amd64" ;; \
-    aarch64|arm64) KUBECTL_ARCH="arm64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) KUBECTL_ARCH="amd64" ;; \
+  aarch64|arm64) KUBECTL_ARCH="arm64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt) && \
   curl -LO "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${KUBECTL_ARCH}/kubectl" && \
@@ -190,9 +190,9 @@ RUN \
 RUN \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) ARCH_TYPE="x86_64" ;; \
-    aarch64|arm64) ARCH_TYPE="aarch64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) ARCH_TYPE="x86_64" ;; \
+  aarch64|arm64) ARCH_TYPE="aarch64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   curl "https://awscli.amazonaws.com/awscli-exe-linux-${ARCH_TYPE}.zip" -o "awscliv2.zip" && \
   unzip -q awscliv2.zip && \
@@ -204,9 +204,9 @@ RUN \
   TERRAFORM_VERSION=$(curl -s "https://api.github.com/repos/hashicorp/terraform/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//') && \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) TERRAFORM_ARCH="amd64" ;; \
-    aarch64|arm64) TERRAFORM_ARCH="arm64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) TERRAFORM_ARCH="amd64" ;; \
+  aarch64|arm64) TERRAFORM_ARCH="arm64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   curl -L "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${TERRAFORM_ARCH}.zip" -o terraform.zip && \
   unzip -q terraform.zip && \
@@ -219,9 +219,9 @@ RUN \
   YAZI_VERSION=$(curl -s "https://api.github.com/repos/sxyazi/yazi/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/') && \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) YAZI_ARCH="x86_64" ;; \
-    aarch64|arm64) YAZI_ARCH="aarch64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) YAZI_ARCH="x86_64" ;; \
+  aarch64|arm64) YAZI_ARCH="aarch64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   curl -L "https://github.com/sxyazi/yazi/releases/download/${YAZI_VERSION}/yazi-${YAZI_VERSION}-${ARCH}-unknown-linux-gnu.tar.xz" -o yazi.tar.xz && \
   tar -xJf yazi.tar.xz && \
@@ -234,9 +234,9 @@ RUN \
 RUN \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) GH_ARCH="amd64" ;; \
-    aarch64|arm64) GH_ARCH="arm64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) GH_ARCH="amd64" ;; \
+  aarch64|arm64) GH_ARCH="arm64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   GH_VERSION=$(curl -s "https://api.github.com/repos/cli/cli/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | sed 's/^v//') && \
   curl -L "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${GH_ARCH}.tar.gz" -o gh.tar.gz && \
@@ -249,9 +249,9 @@ RUN \
   YQ_VERSION=$(curl -s "https://api.github.com/repos/mikefarah/yq/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/') && \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) YQ_ARCH="amd64" ;; \
-    aarch64|arm64) YQ_ARCH="arm64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) YQ_ARCH="amd64" ;; \
+  aarch64|arm64) YQ_ARCH="arm64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   curl -L "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_${YQ_ARCH}" -o /home/$USERNAME/.local/bin/yq && \
   chmod +x /home/$USERNAME/.local/bin/yq
@@ -261,9 +261,9 @@ RUN \
   FD_VERSION=$(curl -s "https://api.github.com/repos/sharkdp/fd/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/') && \
   ARCH=$(uname -m) && \
   case "$ARCH" in \
-    x86_64) FD_ARCH="x86_64" ;; \
-    aarch64|arm64) FD_ARCH="aarch64" ;; \
-    *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
+  x86_64) FD_ARCH="x86_64" ;; \
+  aarch64|arm64) FD_ARCH="aarch64" ;; \
+  *) echo "Unsupported architecture: $ARCH" && exit 1 ;; \
   esac && \
   curl -L "https://github.com/sharkdp/fd/releases/download/${FD_VERSION}/fd-${FD_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz" -o fd.tar.gz && \
   tar -xzf fd.tar.gz && \
