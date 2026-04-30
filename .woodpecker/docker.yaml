@@ -1,0 +1,10 @@
+when:
+  - event: [push, tag, manual]
+    branch: main
+
+steps:
+  build_and_push:
+    image: code.olsen.cloud/ci/kaniko-build:latest
+    settings:
+      auth:
+        from_secret: forgejo_registry_auth
