@@ -2,5 +2,5 @@ name: devbox
 services:
   devbox:
     build:
-      context: ./docker
+      context: .
       dockerfile: Dockerfile
